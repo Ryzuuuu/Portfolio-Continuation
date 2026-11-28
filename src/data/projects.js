@@ -1,12 +1,48 @@
 // `color` picks the card's art treatment: "coral", "blue" or "yellow".
-// `repo` is optional; cards without one render no link.
+// `repo` and `demo` are optional; a card links to its repo, else its demo, else nothing.
 export const projects = [
+  {
+    id: "midas-core",
+    type: "BACKEND · PAYMENTS",
+    title: "Midas Core",
+    description:
+      "Kafka payments service in Java 17 and Spring Boot, built on JPMorgan Chase Forage starter code. Row locks taken in ascending id order so opposite transfers can't deadlock; redelivered messages are no-ops.",
+    impact: "200-transfer race test · 23 tests in GitHub Actions CI · BigDecimal money",
+    color: "yellow",
+    tags: ["Java 17", "Spring Boot", "Kafka"],
+    mark: "M",
+    repo: "https://github.com/Ryzuuuu/forage-midas",
+  },
+  {
+    id: "nirmaan",
+    type: "AI · CLOUD BACKEND",
+    title: "Nirmaan",
+    description:
+      "AI verification for home loan instalment releases. Gemini on Vertex AI, with a rules engine that decides release, hold or engineer review; FastAPI on Cloud Run with Pub/Sub workers, Firestore and BigQuery.",
+    impact: "Top 15 of 137 teams · Google Startup Buildathon 2026 · 34 tests",
+    color: "coral",
+    tags: ["Vertex AI", "FastAPI", "Cloud Run"],
+    mark: "N.",
+    demo: "https://youtu.be/YvKJ22P5ze4",
+  },
+  {
+    id: "shortlist",
+    type: "B2B SAAS · TYPESCRIPT",
+    title: "Shortlist",
+    description:
+      "Multi-tenant SaaS for AI-assisted CV screening. One policy check on every route plus tenant-scoped SQL; AI claims stay hidden unless the quote appears in the CV.",
+    impact: "324 tests · PostgreSQL on Neon · Drizzle",
+    color: "blue",
+    tags: ["TypeScript", "Next.js", "PostgreSQL"],
+    mark: "SL",
+    repo: "https://github.com/Ryzuuuu/Shortlist",
+  },
   {
     id: "storesight",
     type: "COMPUTER VISION · BACKEND",
     title: "StoreSight",
     description:
-      "Turns live CCTV into store analytics: conversion funnels, heatmaps, and anomaly alerts.",
+      "Turns CCTV footage into store analytics: conversion funnels, heatmaps, and anomaly alerts.",
     impact: "YOLOv8 + ByteTrack · idempotent events · 80%+ pytest coverage",
     color: "coral",
     tags: ["YOLOv8", "ByteTrack", "FastAPI"],

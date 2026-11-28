@@ -35,4 +35,5 @@ export const projectShape = PropTypes.shape({
   tags: PropTypes.arrayOf(PropTypes.string).isRequired,
   mark: PropTypes.string.isRequired,
   repo: PropTypes.string,
+  demo: PropTypes.string,
 });

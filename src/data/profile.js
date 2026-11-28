@@ -27,8 +27,8 @@ export const profile = {
 export const bio = {
   lead: "I turn raw CCTV footage, messy data, and vague specs into tested, shipped systems.",
   paragraphs: [
-    "I’m an AI/ML and backend engineer working across LLM agents, computer vision pipelines, and Python services. I like problems that need both careful engineering and a little persistence—from real-time store analytics to parametric 3D geometry.",
-    "Currently contributing to IIT Bombay’s open-source Osdag project and building AI-powered tools at Travarsa. Outside the codebase, I’m a core member of VIT Bhopal’s Matrix Multimedia Club and volunteer with Bengali Cultural Club Parboni.",
+    "I’m an AI/ML and backend engineer working across LLM agents, computer vision pipelines, and Python services. I like problems that need both careful engineering and a little persistence—from store analytics on CCTV footage to parametric 3D geometry.",
+    "Currently contributing to IIT Bombay’s open-source Osdag project, after building AI-powered tools at Travarsa. Outside the codebase, I’m a core member of VIT Bhopal’s Matrix Multimedia Club and volunteer with Bengali Cultural Club Parboni.",
   ],
 };
 

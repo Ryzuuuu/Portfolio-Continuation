@@ -48,8 +48,9 @@ export function ProjectsSection({ section, projects }) {
         </Reveal>
         <Reveal delay={100}>
           <p>
-            Production-minded engineering: analytics from CCTV streams and parametric BIM geometry
-            for an open-source bridge-design tool.
+            Production-minded engineering: a Kafka payments service, AI verification on Google
+            Cloud, multi-tenant SaaS, analytics from CCTV footage and parametric BIM geometry for an
+            open-source bridge-design tool.
           </p>
         </Reveal>
       </div>

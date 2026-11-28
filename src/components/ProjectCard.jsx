@@ -6,6 +6,8 @@ import { Reveal } from "./Reveal.jsx";
 import { SpotlightCard } from "./SpotlightCard.jsx";
 
 export function ProjectCard({ project, index, total }) {
+  const link = project.repo ?? project.demo;
+  const linkLabel = project.repo ? "source code on GitHub" : "demo video on YouTube";
   return (
     <Reveal delay={index * 90}>
       <SpotlightCard className={`project-card project-card--${project.color}`}>
@@ -13,12 +15,12 @@ export function ProjectCard({ project, index, total }) {
           <span className="mono">
             {pad2(index + 1)} / {pad2(total)}
           </span>
-          {project.repo && (
+          {link && (
             <a
-              href={project.repo}
+              href={link}
               target="_blank"
               rel="noreferrer"
-              aria-label={`${project.title} source code on GitHub (opens in a new tab)`}
+              aria-label={`${project.title} ${linkLabel} (opens in a new tab)`}
             >
               <ArrowUpRight size={19} aria-hidden="true" />
             </a>

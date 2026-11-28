@@ -70,6 +70,18 @@ describe("App", () => {
       "href",
       "https://github.com/Ryzuuuu/ParaBridge"
     );
+    expect(screen.getByRole("link", { name: /Midas Core source code on GitHub/ })).toHaveAttribute(
+      "href",
+      "https://github.com/Ryzuuuu/forage-midas"
+    );
+    expect(screen.getByRole("link", { name: /Shortlist source code on GitHub/ })).toHaveAttribute(
+      "href",
+      "https://github.com/Ryzuuuu/Shortlist"
+    );
+    expect(screen.getByRole("link", { name: /Nirmaan demo video on YouTube/ })).toHaveAttribute(
+      "href",
+      "https://youtu.be/YvKJ22P5ze4"
+    );
   });
 
   it("gives every icon-only link an accessible name", () => {
