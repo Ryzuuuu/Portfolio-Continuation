@@ -11,7 +11,7 @@ describe("App", () => {
     const h1s = screen.getAllByRole("heading", { level: 1 });
     expect(h1s).toHaveLength(1);
     expect(h1s[0]).toHaveTextContent(/I BUILD\s*SYSTEMS\s*THAT SEE\./);
-    expect(screen.getByRole("img", { name: /manga-inspired portrait/i })).toBeInTheDocument();
+    expect(screen.getByRole("img", { name: /Photo of Neelabja Mukhopadhyay/i })).toBeInTheDocument();
   });
 
   it("never skips a heading level", () => {

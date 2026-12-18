@@ -241,8 +241,22 @@ main:focus { outline: none; }
 .portrait-note svg { color: var(--yellow); }
 .portrait-stamp { position: absolute; z-index: 4; top: 44%; right: -26px; width: 42px; height: 42px; display: grid; place-content: center; background: var(--red); color: var(--art-paper); font: 12px/1.1 var(--display-jp); text-align: center; rotate: 12deg; border: 1px solid var(--art-ink); animation: stamp .5s 1.6s cubic-bezier(.55, 0, .75, .3) backwards; }
 .portrait-eye { position: absolute; width: 0; height: 0; pointer-events: none; }
-.portrait-eye--left { left: 41.98%; top: 38.57%; }
-.portrait-eye--right { left: 60.31%; top: 38.3%; }
+.portrait-eye--left { left: 43.7%; top: 38.15%; }
+.portrait-eye--right { left: 56.09%; top: 38.32%; }
+/* Photo: prints as stark manga ink, then develops into colour once the panel lands. */
+.portrait-photo { animation: photo-develop 1.6s .9s var(--ease-out) backwards; transform-box: fill-box; transform-origin: 50% 35%; transition: scale .6s var(--ease-out), translate .6s var(--ease-out); translate: calc(var(--tilt-x, 0) * -5px) calc(var(--tilt-y, 0) * -4px); }
+.portrait-tone { opacity: .16; mix-blend-mode: multiply; mask: linear-gradient(200deg, #000 0 18%, transparent 46%); -webkit-mask: linear-gradient(200deg, #000 0 18%, transparent 46%); transition: opacity .5s var(--ease-out); }
+.portrait-scan { fill: #E95438; opacity: 0; mix-blend-mode: screen; }
+.portrait-lock path:first-child { fill: none; stroke-dasharray: 1; animation: lock-draw .5s 2.1s var(--ease-out) backwards; }
+.portrait-lock__tag { font: 700 7.5px var(--mono); letter-spacing: .06em; animation: slap-in .4s 2.5s var(--ease-spring) backwards; transform-box: fill-box; transform-origin: left center; }
+.hero-stage[data-zoom="on"] .portrait-lock { opacity: calc(1 - var(--zp, 0) * 5); }
+@keyframes photo-develop {
+  0% { filter: grayscale(1) contrast(3.4) brightness(1.15); }
+  35% { filter: grayscale(1) contrast(2.2) brightness(1.05); }
+  100% { filter: none; }
+}
+@keyframes lock-draw { from { stroke-dashoffset: 1; opacity: 0; scale: 1.25; } to { stroke-dashoffset: 0; opacity: 1; scale: 1; } }
+@keyframes scan-sweep { 0% { opacity: .55; translate: 0 0; } 100% { opacity: 0; translate: 0 394px; } }
 .hero__vertical-label { position: absolute; z-index: 3; bottom: 62px; right: -34px; writing-mode: vertical-rl; font-size: 9px; color: var(--muted); animation: fade-in .8s 1.5s backwards; }
 .hero__scribble { position: absolute; z-index: 3; top: 55%; left: -30px; font-size: 48px; color: var(--blue); rotate: 12deg; transition: rotate 1s var(--ease-out); animation: scribble-in .6s 1.15s var(--ease-spring) backwards; }
 
@@ -333,6 +347,10 @@ main:focus { outline: none; }
   .hero__visual:hover .speedlines__frame--a { animation: boil-a .26s steps(1) infinite; }
   .hero__visual:hover .speedlines__frame--b { animation: boil-b .26s steps(1) infinite; }
   .hero__visual:hover .hero__scribble { rotate: 192deg; }
+  .hero__visual:hover .portrait-photo { scale: 1.045; }
+  .hero__visual:hover .portrait-tone { opacity: .3; }
+  .hero__visual:hover .portrait-scan { animation: scan-sweep .9s var(--ease-out); }
+  .hero__visual:hover .portrait-lock path:first-child { animation: lock-draw .35s var(--ease-out); }
   .hero__italic:hover { animation: glitch .4s steps(2); }
 }
 
