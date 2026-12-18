@@ -33,7 +33,7 @@
   padding: 12px 18px;
   border-bottom: 1px solid var(--line);
   color: var(--muted);
-  font-size: 11px;
+  font-size: 12px;
   letter-spacing: 0.06em;
 }
 .project-figure__note {
@@ -54,7 +54,7 @@
   list-style: none;
 }
 .project-figure .mono {
-  font-size: 11px;
+  font-size: 12px;
 }
 .chip-button {
   display: inline-flex;
@@ -578,19 +578,18 @@
   transform: translate(2px, 2px);
 }
 .wordmark__label {
-  font-weight: 700;
-  letter-spacing: -0.01em;
+  letter-spacing: 0.06em;
 }
 @media (min-width: 901px) {
   .site-nav a:not(.nav-availability) {
-    font-family: "Space Grotesk", sans-serif;
-    font-size: 13.5px;
-    font-weight: 600;
-    letter-spacing: 0.02em;
+    font-family: var(--letter);
+    font-size: 17px;
+    font-weight: 400;
+    letter-spacing: 0.07em;
   }
   .site-nav a:not(.nav-availability) span {
     font-family: var(--mono);
-    font-size: 10px;
+    font-size: 12px;
     font-weight: 500;
     color: var(--red-text);
     vertical-align: super;
@@ -710,7 +709,7 @@ sakuga-toggle.sakuga-toggle {
   margin: 18px 0 6px;
 }
 .form-row__label {
-  font-size: 11px;
+  font-size: 12px;
   letter-spacing: 0.08em;
   color: var(--muted);
 }
@@ -752,11 +751,8 @@ sakuga-toggle.sakuga-toggle {
   background: var(--yellow);
   color: var(--art-ink);
   box-shadow: 4px 4px 0 var(--red);
-  font:
-    800 11px/1 "Unbounded",
-    "Space Grotesk",
-    sans-serif;
-  letter-spacing: 0.02em;
+  font: 400 17px/1 var(--letter);
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   transition:
     transform 0.18s var(--ease-out),
@@ -789,11 +785,8 @@ sakuga-toggle.sakuga-toggle {
 
 /* ─── Hero: the focus line ──────────────────────────────────────────────── */
 .hero .eyebrow {
-  font:
-    600 12px/1.4 "Unbounded",
-    "Space Grotesk",
-    sans-serif;
-  letter-spacing: 0.04em;
+  font: 400 19px/1.2 var(--letter);
+  letter-spacing: 0.07em;
   color: var(--ink);
 }
 [data-theme="dark"] .hero .eyebrow {
