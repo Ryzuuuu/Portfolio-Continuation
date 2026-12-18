@@ -2,6 +2,18 @@
 // `repo` and `demo` are optional; a card links to its repo, else its demo, else nothing.
 export const projects = [
   {
+    id: "cashloop",
+    type: "ERP ANALYTICS · ORDER-TO-CASH",
+    title: "CashLoop",
+    description:
+      "Order-to-Cash process intelligence. Reads ERP orders, deliveries, invoices and payments, flags where they disagree, mines how orders really flow, and routes each break through AI triage with human approval.",
+    impact: "9 O2C controls · DSO and AR aging KPIs · 76 tests · live on Vercel",
+    color: "blue",
+    tags: ["FastAPI", "Next.js", "LangGraph"],
+    mark: "C$",
+    repo: "https://github.com/Ryzuuuu/cashloop",
+  },
+  {
     id: "midas-core",
     type: "BACKEND · PAYMENTS",
     title: "Midas Core",
