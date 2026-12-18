@@ -4,13 +4,16 @@ import { prefersReducedMotion } from "../lib/motion.js";
 // The hero is pinned while the page scrolls one viewport ("the track"). Progress p (0..1)
 // along that track drives the whole sequence:
 //   0    → .72  camera pushes in until the two closed eyes fill the screen
-//   .52  → .80  ink blooms out of both eyes until the screen is black
+//   .26  → .46  red rings spin in and lock onto both eyes
+//   .52  → .80  the ink closes in like an iris onto the eyes until the screen is black
 //   .80  → 1    the ink lifts, revealing the next section rising into place
 const ZOOM_END = 0.72;
 const INK_START = 0.52;
 const INK_FULL = 0.8;
 const IMPACT_AT = 0.47; // impact frames fire as the camera locks on, just before the ink
 const IMPACT_MS = 760; // the frames play in ~260ms; the shake settles by here
+const LOCK = [0.26, 0.46]; // red rings spin in and close onto the eyes
+const LOCK_OUT = [0.72, 0.8]; // ...then give way to the ink they release
 const HUD_IN = [0.02, 0.08];
 const HUD_OUT = [0.5, 0.62];
 
@@ -27,7 +30,6 @@ const DROPLETS = [
 
 const clamp01 = (value) => Math.min(1, Math.max(0, value));
 const span = (p, start, end) => clamp01((p - start) / (end - start));
-const easeIn = (t) => t * t * t;
 const easeOut = (t) => 1 - (1 - t) ** 3;
 
 /**
@@ -47,6 +49,9 @@ export function useEyeZoom(stageRef) {
 
     const readout = stage.querySelector("[data-zoom-readout]");
     const inkEyes = [...stage.querySelectorAll("[data-ink-eye]")];
+    const lockEyes = [...stage.querySelectorAll("[data-lock-eye]")];
+    const irisHoles = [...stage.querySelectorAll("[data-iris-hole]")];
+    const iris = stage.querySelector("[data-iris]");
     const droplets = [...stage.querySelectorAll("[data-ink-drop]")];
     const impact = stage.querySelector(".impact");
     let g = null; // measured geometry
@@ -141,14 +146,36 @@ export function useEyeZoom(stageRef) {
         x: g.origin.x + tx + scale * (point.x - g.origin.x),
         y: g.origin.y + ty + scale * (point.y - g.origin.y) + g.pinTop,
       });
-      const bloom = easeIn(span(p, INK_START, INK_FULL)) * g.reach;
+      const lockT = easeOut(span(p, ...LOCK));
+      const lockFade = span(p, LOCK[0], LOCK[0] + 0.05) * (1 - span(p, ...LOCK_OUT));
+      const leftAt = toScreen(g.left);
+      const rightAt = toScreen(g.right);
+      const ringR =
+        Math.hypot(rightAt.x - leftAt.x, rightAt.y - leftAt.y) * 0.17 * (1 + (1 - lockT) * 2.2);
+      // The ink closes in like a camera iris: a hole round each eye shrinks to nothing.
+      const irisT = span(p, INK_START, INK_FULL);
+      const close = irisT * irisT * (3 - 2 * irisT);
+      const inner = g.reach * 0.8 * (1 - close);
+      if (iris) iris.style.visibility = close > 0 ? "visible" : "hidden";
       [g.left, g.right].forEach((eye, index) => {
-        const circle = inkEyes[index];
-        if (!circle) return;
         const at = toScreen(eye);
-        circle.setAttribute("cx", at.x.toFixed(1));
-        circle.setAttribute("cy", at.y.toFixed(1));
-        circle.setAttribute("r", bloom.toFixed(1));
+        [irisHoles[index], inkEyes[index]].forEach((circle) => {
+          if (!circle) return;
+          circle.setAttribute("cx", at.x.toFixed(1));
+          circle.setAttribute("cy", at.y.toFixed(1));
+          circle.setAttribute("r", inner.toFixed(1));
+          circle.style.visibility = close > 0 ? "visible" : "hidden";
+        });
+        const ring = lockEyes[index];
+        if (ring) {
+          const spin = (1 - lockT) * (index ? -120 : 120);
+          ring.setAttribute(
+            "transform",
+            `translate(${at.x.toFixed(1)} ${at.y.toFixed(1)}) rotate(${spin.toFixed(1)}) scale(${ringR.toFixed(1)})`
+          );
+          ring.style.opacity = lockFade.toFixed(3);
+          ring.classList.toggle("is-locked", lockT >= 1);
+        }
       });
       // Impact frames fire once per descent, as p crosses the lock-on point. They run on
       // the clock (CSS), not on scroll, so a fast scroll still gets every frame.

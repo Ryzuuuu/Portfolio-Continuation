@@ -42,7 +42,29 @@ export function HeroStage({ profile, pageCount }) {
             </svg>
             <span className="impact__glyph">見</span>
           </div>
+          {/* Red rings that spin in and lock onto each eye before the ink floods out. */}
+          <svg className="zoom-fx__lock" focusable="false">
+            {["left", "right"].map((side) => (
+              <g key={side} data-lock-eye={side}>
+                <circle r="1" pathLength="60" vectorEffect="non-scaling-stroke" />
+                <path
+                  d="M0 -1.45V-1.12M0 1.12V1.45M-1.45 0H-1.12M1.12 0H1.45"
+                  vectorEffect="non-scaling-stroke"
+                />
+              </g>
+            ))}
+          </svg>
           <svg className="zoom-fx__ink" focusable="false">
+            {/* The ink closes in like a camera iris: black everywhere except a hole round each
+                eye, and the holes shrink to nothing. The circles are their red rims. */}
+            <defs>
+              <mask id="iris-mask" maskUnits="userSpaceOnUse">
+                <rect width="100%" height="100%" fill="white" />
+                <circle data-iris-hole="left" r="0" fill="black" />
+                <circle data-iris-hole="right" r="0" fill="black" />
+              </mask>
+            </defs>
+            <rect data-iris width="100%" height="100%" mask="url(#iris-mask)" />
             <circle data-ink-eye="left" r="0" />
             <circle data-ink-eye="right" r="0" />
             {Array.from({ length: DROPLET_COUNT }, (_, index) => (
